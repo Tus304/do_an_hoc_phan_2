@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         slideTimer = setTimeout(function () {
             autoSlide();
             startAutoSlide(); // Thiết lập lại timer cho lần chuyển tiếp theo
-        }, 5000);
+        }, 3000);
     }
 
     // Dừng timer tự động

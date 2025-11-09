@@ -9,12 +9,34 @@
     <title></title>
     <link rel="stylesheet" href="../../component/header/header.css?v=126" />
     <link rel="stylesheet" href="../../component/footer/footer.css?v=126" />
-    <link rel="stylesheet" href="product.css?v=127" />
+    <link rel="stylesheet" href="product.css?v=123" />
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+                <div id="toastMessage" style="
+    display:none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+">
+    ✅ Sản phẩm đã được thêm vào giỏ hàng!
+     
+                   
+     
+</div><asp:UpdatePanel ID="updHeaderCart" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
             <ucc:Header ID="headerHome1" runat="server" />
+         </ContentTemplate>
+</asp:UpdatePanel>
             <div class="productBody">
                 <div class="topProduct">
                     <asp:HyperLink runat="server" NavigateUrl="/src/pages/home/home" style="text-decoration:none" CssClass="linkHome">TRANG CHỦ  >>  </asp:HyperLink>
@@ -78,6 +100,7 @@
                             <h2 style="color: #41464c; font-weight: 500; margin: 0 0 0 25px;">CAFE  CHÍNH HÃNG 100% </h2>
                         </div>
                         <div class="listNewProducts">
+
                             <asp:Repeater ID="rptProductsItem" runat="server">
                                 <ItemTemplate>
                                     <div class="productItems">
@@ -88,6 +111,7 @@
                                         <div class="inforImgItemProducts">
                                             <h4 class="nameNewProducts"><%# Eval("nameItem") %></h4>
                                              <div style="display:flex;justify-content:center">
+
                                                       <asp:Button runat="server" Text="Mua Ngay"
                                                 CssClass="addOrder"
                                                 CommandName="Add"
@@ -125,7 +149,7 @@
                 </div>
             </div>
             <uxx:FooterHome ID="footerHome" runat="server" />
-        </div>
+  
     </form>
 </body>
 </html>

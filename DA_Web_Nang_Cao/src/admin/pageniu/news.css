@@ -1,0 +1,136 @@
+﻿/* SỬA: Thêm biến màu nâu để dễ quản lý */
+:root {
+    --mau-nau: #8B4513; /* Đây là màu nâu (SaddleBrown) */
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background-color: #f7f7f8;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.form-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.table {
+    border-collapse: separate !important;
+    border-spacing: 0 8px;
+    width: 100%;
+    border: none !important;
+    background: #fff;
+    /* SỬA: Thêm table-layout: fixed để ép các cột tuân thủ chiều rộng */
+    table-layout: fixed;
+}
+
+    .table th {
+        /* CSS cho Tiêu đề (th) */
+        border: none !important; /* Tiêu đề không cần border */
+        padding: 12px 16px;
+        vertical-align: middle;
+        word-break: break-word;
+        background: #f7f7f8;
+        font-weight: 600;
+    }
+
+    .table td {
+        /* CSS cho Ô dữ liệu (td) */
+        padding: 12px 16px;
+        vertical-align: middle;
+        word-break: break-word;
+        background: #fff;
+        border-radius: 6px;
+        border: none; /* Xóa border mặc định */
+        /* Đây là dòng kẻ bạn muốn (dùng #ddd cho rõ hơn #eee) */
+        border-bottom: 1px solid #ddd !important;
+    }
+/* SỬA: Thêm class mới để định nghĩa cột nội dung */
+.col-content {
+    width: 35% !important; /* Cột nội dung sẽ chiếm 35% */
+}
+
+.col-image {
+    width: 102px !important;
+    text-align: center;
+}
+
+.col-small {
+    width: 120px !important;
+}
+
+/* Cột cho nút Sửa/Xóa (rộng cố định) */
+.col-actions {
+    width: 130px !important;
+}
+
+.gv-pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+    .gv-pagination a, .gv-pagination span {
+        margin: 0 4px;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .gv-pagination .aspNetDisabled {
+        color: #999;
+        pointer-events: none;
+    }
+
+.btn {
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+}
+
+/* SỬA: Đổi màu các nút sang biến màu nâu */
+.btn-success {
+    background-color: var(--mau-nau) !important;
+    border: none !important;
+}
+
+.btn-primary {
+    background-color: var(--mau-nau) !important;
+    border: none !important;
+}
+
+.btn-secondary {
+    background-color: var(--mau-nau) !important;
+    border: none !important;
+}
+
+.form-control {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Label thông báo */
+.message-label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+}
+
+.text-danger {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}

@@ -1,13 +1,14 @@
-﻿using System;
+﻿using DA_Web_Nang_Cao.src.model;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Script.Serialization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using DA_Web_Nang_Cao.src.model;
 
 namespace DA_Web_Nang_Cao.src.component.header
 {
@@ -20,28 +21,55 @@ namespace DA_Web_Nang_Cao.src.component.header
             if (!IsPostBack)
             {
                 string userId = GetUserIdFromCookie();
-               
-                GetOrderProduct();
-                LoadOrderList();
-                p_boxSearch.Visible = false;
-               
 
+                // ✅ Kiểm tra cookie đăng nhập
+                if (!string.IsNullOrEmpty(userId))
+                {
+                    pnlLoggedIn.Visible = true;
+                    pnlNotLogin.Visible = false;
+
+                    // Chỉ load dữ liệu khi có user
+                    LoadOrderList();
+                }
+                else
+                {
+                    pnlLoggedIn.Visible = false;
+                    pnlNotLogin.Visible = true;
+
+                    // Xóa dữ liệu hiển thị cũ
+                    ListOrderProduct.Clear();
+                    totalMonyProduct.Clear();
+                    rptListOder.DataSource = null;
+                    rptListOder.DataBind();
+                    rptTotalMony.DataSource = null;
+                    rptTotalMony.DataBind();
+                    totalMoney.Text = "0đ";
+                    lblInform.Text = "0";
+                }
+
+                p_boxSearch.Visible = false;
             }
+
             string url = Request.Url.AbsolutePath;
-            if(url == "/src/pages/home/home")
+            if (url == "/src/pages/home/home")
             {
                 lbl_homeLink.CssClass = "linkPageChoose";
             }
-            else if(url == "/src/pages/product/product")
+            else if (url == "/src/pages/product/product")
             {
                 lbl_ProductLink.CssClass = "linkPageChoose";
             }
-            else if( url == "/src/LienHe/LienHe")
+            else if (url == "/src/LienHe/LienHe")
             {
                 lbl_ContactLink.CssClass = "linkPageChoose";
             }
-
+            else if (url == "/src/pages/News/News")
+            {
+                lbl_newsLink.CssClass = "linkPageChoose";
+            }
         }
+
+
         private string GetUserIdFromCookie()
         {
             HttpCookie cookie = Request.Cookies["loginUser"];
@@ -71,31 +99,42 @@ namespace DA_Web_Nang_Cao.src.component.header
             totalMonyProduct = GetTotalMony();
             rptTotalMony.DataSource = totalMonyProduct;
             rptTotalMony.DataBind();
+
+            // Đặt lại text mặc định
             lblCorrect.Text = "Không có thông tin cho loại dữ liệu này";
+
             if (ListOrderProduct.Count > 0)
             {
                 lblInform.Text = ListOrderProduct.Count.ToString();
                 lblCorrect.Text = "";
                 int tongTien = 0;
 
-
                 foreach (modelItems item in ListOrderProduct)
                 {
-                    if (item.promotion == 0)
+                    int giaThanhToan;
+
+                    // ✅ SỬA LỖI CỘNG DỒN: Xác định giá thanh toán cuối cùng (Final Price)
+                    // Nếu item.promotion > 0, sử dụng giá khuyến mãi.
+                    if (item.promotion > 0)
                     {
-                        tongTien += item.price * item.quantity;
+                        giaThanhToan = item.promotion;
                     }
-                    tongTien += item.promotion * item.quantity;
+                    else
+                    {
+                        // Nếu item.promotion = 0, sử dụng giá gốc (item.price)
+                        giaThanhToan = item.price;
+                    }
+
+                    // ✅ Chỉ cộng một lần giá cuối cùng
+                    tongTien += giaThanhToan * item.quantity;
                 }
 
                 totalMoney.Text = tongTien.ToString("N0") + "đ";
-
-
             }
             else
             {
                 lblInform.Text = "0";
-              
+                totalMoney.Text = "0đ";
             }
         }
         public List<modelUsers> GetTotalMony()
@@ -138,62 +177,99 @@ namespace DA_Web_Nang_Cao.src.component.header
         }
         public List<modelItems> GetOrderProduct()
         {
-            List<modelItems> modelItems = new List<modelItems>();
+            List<modelItems> listItems = new List<modelItems>();
+            string userId = GetUserIdFromCookie();
+            string connStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
 
-            string contro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-
-            using (SqlConnection con = new SqlConnection(contro))
+            using (SqlConnection con = new SqlConnection(connStr))
             {
-                string userId = GetUserIdFromCookie();
-                if(userId != null)
-                {
-                  string query = @"SELECT ITEMS.idItems, ITEMS.img0, ITEMS.promotion, ITEMS.nameItem, ITEMS.price,quantity FROM ORDERS
-                                JOIN ITEMS ON ORDERS.idItems = ITEMS.idItems 
-                                JOIN USERS ON ORDERS.idUsers = USERS.idUsers WHERE USERS.idUsers=@USERSidUsers ORDER BY ITEMS.dates";
+                con.Open();
 
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@USERSidUsers", userId);
-                try
+                if (!string.IsNullOrEmpty(userId))
                 {
-                    con.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
+                    // ✅ ĐÃ ĐĂNG NHẬP: Lấy từ Database (Bảng ORDERS)
+                    string query = @"
+                SELECT ITEMS.idItems, ITEMS.img0, ITEMS.promotion, ITEMS.nameItem, ITEMS.price, ORDERS.quantity, ORDERS.idOrders
+                FROM ORDERS
+                JOIN ITEMS ON ORDERS.idItems = ITEMS.idItems
+                WHERE ORDERS.idUsers = @userId
+                ORDER BY ITEMS.dates"; // Giữ nguyên ORDER BY ITEMS.dates nếu bạn cần sắp xếp
 
-                    while (reader.Read())
+                    using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        int pri = Convert.ToInt32(reader["price"]);
-                        int pro = Convert.ToInt32(reader["promotion"]);
-                        string[] name = reader["nameItem"].ToString().Trim().Split(' ');
-                        int quant = Convert.ToInt32(reader["quantity"]);
-                        string displayName = name.Length >= 3
-                            ? $"{name[0]} {name[1]} {name[2]}..."
-                            : reader["nameItem"].ToString();
-
-                        int pricePromotion = pro > 0 ? (pri - ((pri * pro) / 100)) * quant : 0;
-
-                        modelItems item = new modelItems
+                        cmd.Parameters.AddWithValue("@userId", userId);
+                        SqlDataReader reader = cmd.ExecuteReader();
+                        while (reader.Read())
                         {
-                            idItem = reader["idItems"].ToString(),
-                            nameItem = displayName,
-                            price = pri,
-                            promotion = pricePromotion,
-                            img0 = reader["img0"].ToString(),
-                            quantity = quant
-                        };
+                            int pri = Convert.ToInt32(reader["price"]);
+                            int pro = Convert.ToInt32(reader["promotion"]);
+                            int quant = Convert.ToInt32(reader["quantity"]);
 
-                        modelItems.Add(item);
+                            // Tính GIÁ CUỐI CÙNG: Giá gốc nếu không KM (pro=0), hoặc Giá sau KM
+                            int finalPrice = pro > 0 ? pri - (pri * pro) / 100 : pri;
+
+                            listItems.Add(new modelItems
+                            {
+                                idItem = reader["idItems"].ToString(),
+                                nameItem = reader["nameItem"].ToString(),
+                                price = pri,
+                                promotion = finalPrice, // ✅ Gán giá cuối cùng
+                                img0 = reader["img0"].ToString(),
+                                quantity = quant,
+                                idOrder = Convert.ToInt32(reader["idOrders"])
+                            });
+                        }
+                        reader.Close();
                     }
                 }
-                catch (Exception ex)
+                else
                 {
-                    Response.Write("Lỗi: " + ex.Message);
+                    // ✅ CHƯA ĐĂNG NHẬP: Lấy từ cookie TempCart
+                    HttpCookie cookieCart = Request.Cookies["TempCart"];
+                    if (cookieCart != null)
+                    {
+                        JavaScriptSerializer js = new JavaScriptSerializer();
+                        List<modelItems> tempCart = js.Deserialize<List<modelItems>>(cookieCart.Value);
 
+                        // Lặp qua các item trong cookie để lấy chi tiết từ DB
+                        foreach (var cartItem in tempCart)
+                        {
+                            // TẠO SqlCommand MỚI và MỞ Reader trong mỗi vòng lặp
+                            string query = "SELECT idItems, img0, price, promotion, nameItem FROM ITEMS WHERE idItems=@idItem";
+                            using (SqlCommand cmd = new SqlCommand(query, con))
+                            {
+                                cmd.Parameters.AddWithValue("@idItem", cartItem.idItem);
+                                SqlDataReader reader = cmd.ExecuteReader();
+
+                                if (reader.Read())
+                                {
+                                    int pri = Convert.ToInt32(reader["price"]);
+                                    int pro = Convert.ToInt32(reader["promotion"]);
+
+                                    // ✅ SỬA LỖI: Tính GIÁ CUỐI CÙNG (Gán giá gốc nếu không KM)
+                                    int finalPrice = pro > 0 ? pri - (pri * pro) / 100 : pri;
+
+                                    listItems.Add(new modelItems
+                                    {
+                                        idItem = reader["idItems"].ToString(),
+                                        nameItem = reader["nameItem"].ToString(),
+                                        price = pri,
+                                        promotion = finalPrice, // ✅ Gán giá cuối cùng
+                                        img0 = reader["img0"].ToString(),
+                                        quantity = cartItem.quantity,
+                                        // ✅ ĐỒNG BỘ: Gán idItem cho idOrder để các nút xóa/cập nhật hoạt động
+                                        idOrder = Int32.Parse(reader["idItems"].ToString())
+                                    });
+                                }
+                                reader.Close();
+                            }
+                        }
+                    }
                 }
-                }
-               
             }
-
-            return modelItems;
+            return listItems;
         }
+
         public class SearchEventArgs : EventArgs
         {
             public string search { get; set; }
@@ -249,6 +325,34 @@ namespace DA_Web_Nang_Cao.src.component.header
         {
             Response.Redirect("/src/thanhtoan/thanhtoan");
         }
+        protected void btnLogout_Click(object sender, EventArgs e)
+        {
+            // Xóa cookie đăng nhập
+            if (Request.Cookies["loginUser"] != null)
+            {
+                HttpCookie cookie = new HttpCookie("loginUser");
+                cookie.Expires = DateTime.Now.AddDays(-1);
+                Response.Cookies.Add(cookie);
+            }
+
+            // Ẩn phần đã đăng nhập
+            pnlLoggedIn.Visible = false;
+            pnlNotLogin.Visible = true;
+
+            // ✅ Xóa dữ liệu cũ trong giỏ hàng + số tiền
+            ListOrderProduct.Clear();
+            totalMonyProduct.Clear();
+            rptListOder.DataSource = null;
+            rptListOder.DataBind();
+            rptTotalMony.DataSource = null;
+            rptTotalMony.DataBind();
+            totalMoney.Text = "0đ";
+            lblInform.Text = "0";
+            lblCorrect.Text = "Không có thông tin cho loại dữ liệu này";
+        }
+
+
+
 
     }
 }

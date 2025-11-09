@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="home.aspx.cs" Inherits="DA_Web_Nang_Cao.src.home.home"%>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="home.aspx.cs" Inherits="do_an_2.src.home.home"%>
 
 <%@ Register Src="../../component/header/headerHome.ascx" TagPrefix="uc" TagName="Header" %>
 <%@ Register Src="../../component/footer/footerHome.ascx" TagPrefix="ux" TagName="FooterHome" %>
@@ -10,12 +10,34 @@
     <title></title>
     <link rel="stylesheet" href="../../component/header/header.css?v=126" />
     <link rel="stylesheet" href="../../component/footer/footer.css?v=126" />
-    <link rel="stylesheet" href="home.css?v=124" />
+    <link rel="stylesheet" href="home.css?v=123" />
     <script type="text/javascript" src="<%= ResolveUrl("header.js") %>"></script>
 </head>
 <body>
-    <form id="form1" runat="server">
-        <uc:Header ID="headerHome" runat="server" />
+    <form id="form2" runat="server">
+        <asp:ScriptManager ID="ScriptManager2" runat="server" />
+
+        <div id="toastMessage" style="
+    display:none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+">
+    ✅ Sản phẩm đã được thêm vào giỏ hàng!
+</div><asp:UpdatePanel ID="updHeaderCart" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
+      
+        <uc:Header ID="header1" runat="server" />
+ </ContentTemplate>
+</asp:UpdatePanel>
         <div class="bodyHome">
            <div class="hero-slider-container">
         <div class="hero-slider">
@@ -87,11 +109,13 @@
                                             <span class="priceSelled">
                                                 <%# Eval("promotion").ToString() == "0" ? "" : "<s>" + Eval("price") + "đ</s>" %>
                                             </span>
+                                                                 
                                             <asp:Button runat="server" Text="Mua"
                                                 CssClass="addOrder"
                                                 CommandName="Add"
                                                 CommandArgument='<%# Eval("idItem") %>'
                                                 OnCommand="AddOrder_Command" />
+                                   
                                         </div>
                                     </div>
                                 </div>
@@ -102,7 +126,7 @@
                     <div class="specialProduct">
                         <div class="titleTimeSpecialProduct">
                             <div class="titleSpecialProduct">
-                                <h2 class="titleSP">Sản phẩm ưu đãi <u style="color: #96ae00">trong tuần!</u></h2>
+                                <h2 class="titleSP">Sản phẩm ưu đãi <u style="color: #883f00">trong tuần!</u></h2>
                                
                             </div>
                             <div class="timeSpecialProduct">
@@ -138,7 +162,7 @@
                                             </span>
                                         </div>
                                         <p style="margin-top: 15px"><b>Trạng thái:</b><span style="color: #96ae00; font-weight: 600; font-size: 16px"> <%# Eval("satus") %></span></p>
-                                        <p><b>Xuất sứ:</b> <%# Eval("origin") %></p>
+                                        <p><b>Xuất sứ:</b> <%# Eval("brand") %></p>
                                         <p><b>Mã mặt hàng:</b> <%# Eval("idItem") %> </p>
                                         <p><i><%# Eval("descs") %></i></p>
                                         <div class="addItemsProduct">
@@ -197,31 +221,28 @@
                                 </ItemTemplate>
                             </asp:Repeater>
                         </div>
-                        <div class="foodGuide">
-                           
-                            <div class="foodSelectionHuide">
-
-                                <asp:Repeater ID="rptFoodGuide" runat="server">
-
-                                    <ItemTemplate>
-                                        <div class="productItem">
-                                            <img class="imgNewProduct" src="<%# Eval("img0") %>" />
-                                            <div style="padding: 10px; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr">
-                                                <h4 class="nameNewProduct"><%# Eval("nameItem") %></h4>
-                                                <p><i style="color: #2d2a6e"><%# Eval("descs")%></i></p>
-                                                <p class="learnMore">Tìm hiểu thêm</p>
-                                            </div>
-                                        </div>
-                                    </ItemTemplate>
-                                </asp:Repeater>
-                            </div>
-                        </div>
+                       
+                       
 
                     </div>
                 </div>
             </div>
       
-        <ux:FooterHome ID="footerHome" runat="server" />
+        <ux:FooterHome ID="footerHome1" runat="server" />
+        <script>
+            function showToast() {
+                const toast = document.getElementById("toastMessage");
+                toast.style.display = "block";
+                toast.style.opacity = "1";
+
+                // Ẩn sau 2.5 giây
+                setTimeout(() => {
+                    toast.style.opacity = "0";
+                    setTimeout(() => toast.style.display = "none", 500);
+                }, 2500);
+            }
+        </script>
+
     </form>
 </body>
 </html>

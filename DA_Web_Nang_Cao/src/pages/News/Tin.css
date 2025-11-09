@@ -1,0 +1,118 @@
+﻿/* Bố cục chính */
+.container {
+    display: flex !important;
+    justify-content: space-between;
+    width: 90%;
+    margin: 30px auto;
+    gap: 30px;
+}
+
+/* Cột trái */
+.left-column {
+    flex: 0 0 80%;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Cột phải */
+.right-column {
+    flex: 0 0 20%;
+}
+
+/* Tin tức */
+.news-item {
+    border-bottom: none;
+    margin-bottom: 30px;
+    padding-bottom: 0px;
+    flex: 0 0 calc(50% - 15px);
+    align-self: stretch;
+}
+
+.news-image {
+    width: 100%;
+    border-radius: 10px;
+    /* Dùng tỉ lệ 16:9 (phổ biến) hoặc 4:3 */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    /* Thêm màu nền giữ chỗ */
+    background-color: #eee;
+}
+
+.news-title a {
+    color: #000; /* Màu đen */
+    text-decoration: none; /* Bỏ gạch chân */
+}
+
+    .news-title a:visited {
+        color: #000; /* Click rồi vẫn đen */
+    }
+
+    .news-title a:hover {
+        color: #8B5E3C; /* Màu khi hover (nâu cà phê) */
+        text-decoration: none; /* Bỏ gạch chân khi hover thì giữ */
+    }
+
+
+.summary {
+    color: dimgray;
+}
+
+.meta {
+    font-size: 13px;
+    color: gray;
+    float: none;
+    display: block;
+    width: 100%;
+    margin-top: 4px; /* Khoảng cách nhỏ với tiêu đề ở trên */
+    margin-bottom: 16px; /* Khoảng cách với nội dung ở dưới */
+}
+/* Danh mục */
+.category {
+    margin-bottom: 25px;
+    border: 1px solid lightgray;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+    .category h3 {
+        color: darkgoldenrod;
+        margin-bottom: 15px;
+        font-size: 23px;
+        border-bottom: 1px solid gray; /* Tạo đường kẻ mỏng, màu xám nhạt */
+        padding-bottom: 10px; /* Khoảng cách giữa chữ và đường kẻ */
+    }
+
+.btn {
+    display: block;
+    width: 100%;
+    background-color: white;
+    border: 1px solid goldenrod;
+    padding: 5px;
+    margin: 3px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        color: darkgoldenrod;
+    }
+
+.product-item {
+    border-bottom: 1px solid #ddd;
+    padding: 5px;
+    font-size: 14px;
+}
+/* SỬA LỖI NHẢY Ở CỘT PHẢI */
+.product-image {
+    width: 60px; /* Hoặc 80px tùy bạn */
+    height: auto;
+    display: block;
+    /* Giữ chỗ hình vuông 1:1 ngay lập tức */
+    aspect-ratio: 1 / 1;
+    /* Bắt ảnh lấp đầy khung vuông */
+    object-fit: cover;
+    /* Màu nền giữ chỗ khi đang tải */
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}

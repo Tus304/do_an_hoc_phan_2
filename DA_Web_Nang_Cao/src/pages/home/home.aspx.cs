@@ -10,7 +10,9 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DA_Web_Nang_Cao.src.component.header;
 using DA_Web_Nang_Cao.src.model;
-namespace DA_Web_Nang_Cao.src.home
+using System.Web.Script.Serialization;
+namespace do_an_2.src.home
+
 {
     public partial class home : System.Web.UI.Page
     {
@@ -24,6 +26,7 @@ namespace DA_Web_Nang_Cao.src.home
 
             if (!IsPostBack)
             {
+                // Không cần đăng nhập nữa
                 LoadData();
             }
 
@@ -36,17 +39,17 @@ namespace DA_Web_Nang_Cao.src.home
             ProductsList = GetProducts();
             SpecialProduct = GetsSpecialProducts();
             SpecialProductPromotion = GetProductPromotion();
-            FoodGuide = GetFoodGuide();
+          
 
             rptProducts.DataSource = ProductsList;
             rptSpecialProduct.DataSource = SpecialProduct;
             rptSpecialProductPromotion.DataSource = SpecialProductPromotion;
-            rptFoodGuide.DataSource = FoodGuide;
+            
 
             rptProducts.DataBind();
             rptSpecialProduct.DataBind();
             rptSpecialProductPromotion.DataBind();
-            rptFoodGuide.DataBind();
+        
 
         }
 
@@ -68,19 +71,25 @@ namespace DA_Web_Nang_Cao.src.home
 
                     while (reader.Read())
                     {
-                        int pri = Convert.ToInt32(reader["price"]);
-                        int pro = Convert.ToInt32(reader["promotion"]);
-                        int pricePromotion = 0;
+                        int pri = Convert.ToInt32(reader["price"]); // Giá gốc
+                        int pro = Convert.ToInt32(reader["promotion"]); // Tỷ lệ khuyến mãi (%)
+
+                        // ✅ SỬA LỖI ĐỒNG BỘ: Tính GIÁ BÁN CUỐI CÙNG (Final Price)
+                        int finalPrice = pri;
                         if (pro > 0)
                         {
-                            pricePromotion = (pri * pro) / 100;
+                            // Nếu có KM, tính giá sau khi giảm
+                            int discountAmount = (pri * pro) / 100;
+                            finalPrice = pri - discountAmount;
                         }
+                        // Nếu pro = 0, finalPrice giữ nguyên giá gốc (pri)
+
                         modelItems items = new modelItems
                         {
                             idItem = reader["idItems"].ToString(),
                             nameItem = reader["nameItem"].ToString(),
                             price = Convert.ToInt32(reader["price"]),
-                            promotion = Convert.ToInt32(pricePromotion),
+                            promotion = finalPrice, // ✅ Gán giá bán cuối cùng
                             img0 = reader["img0"].ToString()
                         };
                         products.Add(items);
@@ -97,83 +106,106 @@ namespace DA_Web_Nang_Cao.src.home
             return products;
         }
         private List<modelItems> GetsSpecialProducts()
+{
+    List<modelItems> products = new List<modelItems>();
+    string conStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+
+    using (SqlConnection conn = new SqlConnection(conStr))
+    {
+        // Query chỉ lấy 1 sản phẩm có KM cao nhất (ORDER BY promotion DESC)
+        string query = @"select idItems,img0,price,promotion,nameItem,descs,satus,brand FROM ITEMS WHERE satus='Còn hàng' ORDER BY promotion DESC OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY";
+        SqlCommand cmd = new SqlCommand(query, conn);
+        try
         {
-            List<modelItems> products = new List<modelItems>();
-            string conStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-
-            using (SqlConnection conn = new SqlConnection(conStr))
+            conn.Open();
+            SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
             {
-                string query = @"select idItems,img0,price,promotion,nameItem,descs,satus,brand FROM ITEMS WHERE satus='Còn hàng' ORDER BY promotion DESC   OFFSET 0 ROWS  FETCH NEXT 1 ROWS ONLY";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                try
+                int pri = Convert.ToInt32(reader["price"]);
+                int pro = Convert.ToInt32(reader["promotion"]); // Tỷ lệ khuyến mãi (%)
+                
+                // ✅ SỬA LỖI ĐỒNG BỘ: Tính GIÁ BÁN CUỐI CÙNG (Final Price)
+                int finalPrice = pri;
+                if (pro > 0)
                 {
-                    conn.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    while (reader.Read())
-                    {
-                        int pri = Convert.ToInt32(reader["price"]);
-                        int pro = Convert.ToInt32(reader["promotion"]);
-                        int pricePromotion = 0;
-                        if (pro > 0)
-                        {
-                            pricePromotion = (pri * pro) / 100;
-                        }
-                        string[] descSplit = reader["descs"].ToString().Trim().Split('.');
-                        modelItems item = new modelItems
-                        {
-                            idItem = reader["idItems"].ToString(),
-                            nameItem = reader["nameItem"].ToString(),
-                            price = Convert.ToInt32(reader["price"]),
-                            promotion = Convert.ToInt32(pricePromotion),
-                            img0 = reader["img0"].ToString(),
-                            descs = descSplit[0],
-                            satus = reader["satus"].ToString(),
-                            origin = reader["brand"].ToString()
-
-                        };
-                        products.Add(item);
-                    }
-
-
+                    int discountAmount = (pri * pro) / 100;
+                    finalPrice = pri - discountAmount;
                 }
-                catch (Exception ex)
+                // Nếu pro = 0, finalPrice giữ nguyên giá gốc (pri)
+
+                int pricePromotion = 0; // Giá trị tiền giảm tuyệt đối (giữ lại nếu cần hiển thị tỉ lệ)
+                if (pro > 0)
                 {
-                    Response.Write("Lỗi: " + ex.Message);
+                    pricePromotion = (pri * pro) / 100;
                 }
+                
+                string[] descSplit = reader["descs"].ToString().Trim().Split('.');
+                
+                modelItems item = new modelItems
+                {
+                    idItem = reader["idItems"].ToString(),
+                    nameItem = reader["nameItem"].ToString(),
+                    price = Convert.ToInt32(reader["price"]),
+                    
+                    // ✅ Gán giá bán cuối cùng đã tính (Final Price)
+                    promotion = finalPrice, 
+                    
+                    img0 = reader["img0"].ToString(),
+                    descs = descSplit[0],
+                    satus = reader["satus"].ToString(),
+                    brand = reader["brand"].ToString(),
+                    
+                    // Thêm trường này nếu bạn cần hiển thị phần trăm KM
+                    percentPromotion = pro 
+                };
+                products.Add(item);
             }
-            return products;
         }
+        catch (Exception ex)
+        {
+            Response.Write("Lỗi: " + ex.Message);
+        }
+    }
+    return products;
+}
         private List<modelItems> GetProductPromotion()
         {
             List<modelItems> products = new List<modelItems>();
             string conTro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+
             using (SqlConnection con = new SqlConnection(conTro))
             {
-                string query = @"SELECT idItems,img0,price,promotion,nameItem FROM ITEMS WHERE satus='Còn hàng' AND quantitySold>500   ORDER BY dates OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY ";
+                string query = @"SELECT idItems,img0,price,promotion,nameItem FROM ITEMS WHERE satus='Còn hàng' AND quantitySold>500 ORDER BY dates OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY ";
                 SqlCommand cmd = new SqlCommand(query, con);
+
                 try
                 {
                     con.Open();
                     SqlDataReader reader = cmd.ExecuteReader();
+
                     while (reader.Read())
                     {
-                        int pri = Convert.ToInt32(reader["price"]);
-                        int pro = Convert.ToInt32(reader["promotion"]);
-                        int pricePromotion = 0;
+                        int pri = Convert.ToInt32(reader["price"]); // Giá gốc
+                        int pro = Convert.ToInt32(reader["promotion"]); // Tỷ lệ khuyến mãi (%)
+
+                        // ✅ SỬA LỖI ĐỒNG BỘ: Tính GIÁ BÁN CUỐI CÙNG (Final Price)
+                        int finalPrice = pri;
                         if (pro > 0)
                         {
-                            pricePromotion = (pri * pro) / 100;
+                            int discountAmount = (pri * pro) / 100;
+                            finalPrice = pri - discountAmount;
                         }
+                        // Nếu pro = 0, finalPrice giữ nguyên giá gốc (pri)
+
                         modelItems items = new modelItems
                         {
                             idItem = reader["idItems"].ToString(),
                             nameItem = reader["nameItem"].ToString(),
-                            price = Convert.ToInt32(reader["price"]),
-                            promotion = Convert.ToInt32(pricePromotion),
+                            price = Convert.ToInt32(reader["price"]), // Giá gốc
+                            promotion = finalPrice, // ✅ Gán giá bán cuối cùng (để đồng bộ với Mini Cart)
                             img0 = reader["img0"].ToString()
                         };
                         products.Add(items);
-
                     }
                 }
                 catch (Exception ex)
@@ -183,39 +215,7 @@ namespace DA_Web_Nang_Cao.src.home
             }
             return products;
         }
-        private List<modelItems> GetFoodGuide()
-        {
-            List<modelItems> specialProducts = new List<modelItems>();
-            string conTro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-            using (SqlConnection con = new SqlConnection(conTro))
-            {
-                string query = @"SELECT idItems, img0,nameItem,descs FROM ITEMS WHERE kindOfItem=N'Rau củ quả' AND satus='Còn hàng' ORDER BY dates OFFSET 0 ROWS FETCH NEXT 4 ROWS ONLY";
-                SqlCommand cmd = new SqlCommand(query, con);
-                try
-                {
-                    con.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    while (reader.Read())
-                    {
-                        string spliceDescs = reader["descs"].ToString().Trim().Substring(0, 100);
-                        modelItems items = new modelItems
-                        {
-                            idItem = reader["idItems"].ToString(),
-                            nameItem = reader["nameItem"].ToString(),
-                            img0 = reader["img0"].ToString(),
-                            descs = spliceDescs
-                        };
-                        specialProducts.Add(items);
-                    }
 
-                }
-                catch (Exception ex)
-                {
-                    Response.Write("Lỗi: " + ex.Message);
-                }
-            }
-            return specialProducts;
-        }
         private string GetUserIdFromCookie()
         {
             HttpCookie cookie = Request.Cookies["loginUser"];
@@ -225,46 +225,101 @@ namespace DA_Web_Nang_Cao.src.home
             }
             return null;
         }
+        // do_an_2.src.home.home.cs - Sửa hàm AddOrder_Command()
+
         protected void AddOrder_Command(object sender, CommandEventArgs e)
         {
-            HttpCookie cookie = Request.Cookies["loginUser"];
-            if (cookie == null || cookie["idUsers"] == null)
-            {
-              
-                Response.Redirect("/src/dangkydangnhap/login");
-                return;
-
-            }
-            string userId = GetUserIdFromCookie();
             string productId = e.CommandArgument.ToString();
-            string contro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
             int quantity = 1;
 
-            foreach (RepeaterItem item in rptSpecialProduct.Items)
-            {
-                DropDownList dropDownListValue = item.FindControl("selectQuantity") as DropDownList;
-                quantity = int.Parse(dropDownListValue.SelectedValue);
+            string userId = GetUserIdFromCookie();
+            string connStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
 
-            }
-            using (SqlConnection con = new SqlConnection(contro))
+            if (!string.IsNullOrEmpty(userId))
             {
-                string query = @"INSERT INTO ORDERS (quantity,idUsers,idItems) VALUES(@quantity,@idUsers,@idItems)";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                // ✅ ĐÃ ĐĂNG NHẬP: Triển khai logic SELECT -> UPDATE/INSERT
+                using (SqlConnection con = new SqlConnection(connStr))
                 {
-                    cmd.Parameters.AddWithValue("@quantity", quantity);
-                    cmd.Parameters.AddWithValue("@idUsers", userId); // Tạm thời hard-code user ID là 1
-                    cmd.Parameters.AddWithValue("@idItems", productId);
-
                     con.Open();
-                    cmd.ExecuteNonQuery();
+
+                    // BƯỚC 1: Kiểm tra sản phẩm đã tồn tại
+                    string checkQuery = "SELECT quantity, idOrders FROM ORDERS WHERE idUsers = @idUsers AND idItems = @idItems";
+                    SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                    checkCmd.Parameters.AddWithValue("@idUsers", userId);
+                    checkCmd.Parameters.AddWithValue("@idItems", productId);
+
+                    SqlDataReader reader = checkCmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        // BƯỚC 2A: Đã tồn tại -> UPDATE số lượng
+                        int currentQty = reader.GetInt32(0);
+                        int idOrderToUpdate = reader.GetInt32(1);
+                        reader.Close(); // BẮT BUỘC đóng Reader
+
+                        string updateQuery = "UPDATE ORDERS SET quantity = @newQuantity WHERE idOrders = @idOrder";
+                        SqlCommand updateCmd = new SqlCommand(updateQuery, con);
+                        updateCmd.Parameters.AddWithValue("@newQuantity", currentQty + quantity);
+                        updateCmd.Parameters.AddWithValue("@idOrder", idOrderToUpdate);
+                        updateCmd.ExecuteNonQuery();
+                    }
+                    else
+                    {
+                        // BƯỚC 2B: Chưa tồn tại -> INSERT dòng mới
+                        reader.Close(); // BẮT BUỘT đóng Reader
+                        string insertQuery = @"INSERT INTO ORDERS (quantity,idUsers,idItems) VALUES(@quantity,@idUsers,@idItems)";
+                        SqlCommand insertCmd = new SqlCommand(insertQuery, con);
+                        insertCmd.Parameters.AddWithValue("@quantity", quantity);
+                        insertCmd.Parameters.AddWithValue("@idUsers", userId);
+                        insertCmd.Parameters.AddWithValue("@idItems", productId);
+                        insertCmd.ExecuteNonQuery();
+                    }
                 }
             }
-            LoadData();
-            headerHome.LoadOrderList();
+            else
+            {
+                // ✅ CHƯA ĐĂNG NHẬP: Cập nhật Cookie tạm TempCart (Logic của bạn đã đúng)
+                JavaScriptSerializer js = new JavaScriptSerializer();
+                List<modelItems> tempCart = new List<modelItems>();
 
+                if (Request.Cookies["TempCart"] != null)
+                    tempCart = js.Deserialize<List<modelItems>>(Request.Cookies["TempCart"].Value);
+
+                var existingItem = tempCart.FirstOrDefault(x => x.idItem == productId);
+                if (existingItem != null)
+                    existingItem.quantity += quantity;
+                else
+                    tempCart.Add(new modelItems { idItem = productId, quantity = quantity });
+
+                HttpCookie cookie = new HttpCookie("TempCart");
+                cookie.Value = js.Serialize(tempCart);
+                cookie.Expires = DateTime.Now.AddDays(7);
+                Response.Cookies.Add(cookie);
+            }
+
+            // --- 2. Đồng bộ hóa UI (Header/Mini Cart và Toast) ---
+
+            LoadData(); // Tải lại dữ liệu sản phẩm trang chính (nếu cần)
+
+            // BẮT BUỘC: Tải lại dữ liệu và buộc UpdatePanel của Header cập nhật
+            header1.LoadOrderList();
+
+            // Tìm UpdatePanel bao quanh User Control Header (ID là "updHeaderCart")
+            UpdatePanel updHeader = (UpdatePanel)this.FindControl("updHeaderCart");
+
+            if (updHeader != null)
+            {
+                updHeader.Update(); // ⚡ Buộc cập nhật AJAX cho Header
+            }
+
+            // Hiển thị Toast (chạy sau khi AJAX hoàn tất)
+            ScriptManager.RegisterStartupScript(this, GetType(), "showToast", "showToast();", true);
         }
+
 
     }
 
-}
+
+
+    }
+

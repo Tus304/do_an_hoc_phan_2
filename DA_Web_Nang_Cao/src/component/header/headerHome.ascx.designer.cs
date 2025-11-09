@@ -7,13 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace DA_Web_Nang_Cao.src.component.header
-{
-
-
-    public partial class headerHome
-    {
-
+namespace DA_Web_Nang_Cao.src.component.header {
+    
+    
+    public partial class headerHome {
+        
         /// <summary>
         /// lbl_homeLink control.
         /// </summary>
@@ -22,7 +20,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lbl_homeLink;
-
+        
         /// <summary>
         /// lbl_IntroduceLink control.
         /// </summary>
@@ -31,7 +29,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lbl_IntroduceLink;
-
+        
         /// <summary>
         /// lbl_ProductLink control.
         /// </summary>
@@ -40,7 +38,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lbl_ProductLink;
-
+        
         /// <summary>
         /// lbl_serviceLink control.
         /// </summary>
@@ -48,8 +46,8 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_serviceLink;
-
+        protected global::System.Web.UI.WebControls.HyperLink lbl_serviceLink;
+        
         /// <summary>
         /// lbl_newsLink control.
         /// </summary>
@@ -57,8 +55,8 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lbl_newsLink;
-
+        protected global::System.Web.UI.WebControls.HyperLink lbl_newsLink;
+        
         /// <summary>
         /// lbl_LibraryLink control.
         /// </summary>
@@ -67,7 +65,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lbl_LibraryLink;
-
+        
         /// <summary>
         /// lbl_ContactLink control.
         /// </summary>
@@ -76,7 +74,34 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lbl_ContactLink;
-
+        
+        /// <summary>
+        /// pnlNotLogin control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlNotLogin;
+        
+        /// <summary>
+        /// pnlLoggedIn control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlLoggedIn;
+        
+        /// <summary>
+        /// btnLogout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnLogout;
+        
         /// <summary>
         /// p_opendBoxSearch control.
         /// </summary>
@@ -85,7 +110,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel p_opendBoxSearch;
-
+        
         /// <summary>
         /// btn_opendSearch control.
         /// </summary>
@@ -94,7 +119,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btn_opendSearch;
-
+        
         /// <summary>
         /// p_boxSearch control.
         /// </summary>
@@ -103,7 +128,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel p_boxSearch;
-
+        
         /// <summary>
         /// txt_search control.
         /// </summary>
@@ -112,7 +137,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_search;
-
+        
         /// <summary>
         /// lblInform control.
         /// </summary>
@@ -121,7 +146,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblInform;
-
+        
         /// <summary>
         /// lblCorrect control.
         /// </summary>
@@ -130,7 +155,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCorrect;
-
+        
         /// <summary>
         /// rptListOder control.
         /// </summary>
@@ -139,7 +164,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptListOder;
-
+        
         /// <summary>
         /// totalMoney control.
         /// </summary>
@@ -148,7 +173,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label totalMoney;
-
+        
         /// <summary>
         /// buttonShoppingCart control.
         /// </summary>
@@ -157,7 +182,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button buttonShoppingCart;
-
+        
         /// <summary>
         /// buttonPay control.
         /// </summary>
@@ -166,7 +191,7 @@ namespace DA_Web_Nang_Cao.src.component.header
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button buttonPay;
-
+        
         /// <summary>
         /// rptTotalMony control.
         /// </summary>

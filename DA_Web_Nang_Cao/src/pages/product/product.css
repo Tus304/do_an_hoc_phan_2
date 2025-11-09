@@ -19,7 +19,7 @@ body {
 }
 
 .linkProduct {
-    color: #96ae00;
+    color: #bc4118;
     font-weight: 500;
     font-size: 14px;
 }
@@ -50,12 +50,9 @@ body {
 }
 
     .titleCategoryMainProduct:hover {
-        color: #96ae00;
+        color: #883f00;
     }
 
-.titleCategoryMainProductHover {
-    color: #96ae00;
-}
 
 .imgRightMainProduct {
     width: 100%;
@@ -74,7 +71,9 @@ body {
 
 .customCheckboxlist {
     font-size: 18px;
-    color: #edf8f7;
+    color: #883f00;
+
+
 }
 
     .customCheckboxlist input[type="checkbox"] {
@@ -142,7 +141,7 @@ body {
 
 .pricePromotion {
     border-radius: 5px;
-    background-color: #96ae00;
+    background-color: #cc6b21;
     padding: 5px 10px;
     width: fit-content;
     position: absolute;

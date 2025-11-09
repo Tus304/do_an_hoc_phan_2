@@ -201,6 +201,8 @@
     <Content Include="src\admin\pageItems\pageItem.aspx" />
     <Content Include="src\admin\pageItems\pageItem.css" />
     <Content Include="src\admin\pageItems\updateItem\updateItem.ascx" />
+    <Content Include="src\admin\pageniu\news.css" />
+    <Content Include="src\admin\pageniu\pageniu.aspx" />
     <Content Include="src\admin\pageUser\pageUser.aspx" />
     <Content Include="src\admin\pageUser\pageUser.css" />
     <Content Include="src\ChiTietSanPham\ChiTietSanPham.aspx" />
@@ -219,9 +221,13 @@
     <Content Include="src\pages\home\header.js" />
     <Content Include="src\pages\home\home.aspx" />
     <Content Include="src\pages\home\home.css" />
+    <Content Include="src\pages\News\News.aspx" />
+    <Content Include="src\pages\News\NewsCT.aspx" />
+    <Content Include="src\pages\News\Tin.css" />
     <Content Include="src\pages\product\product.aspx" />
     <Content Include="src\pages\product\product.css" />
     <Content Include="src\thanhtoan\thanhtoan.aspx" />
+    <Content Include="src\thanhtoan\thanhtoan.css" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Site.Mobile.Master" />
@@ -310,6 +316,13 @@
     <Compile Include="src\admin\pageItems\updateItem\updateItem.ascx.designer.cs">
       <DependentUpon>updateItem.ascx</DependentUpon>
     </Compile>
+    <Compile Include="src\admin\pageniu\pageniu.aspx.cs">
+      <DependentUpon>pageniu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="src\admin\pageniu\pageniu.aspx.designer.cs">
+      <DependentUpon>pageniu.aspx</DependentUpon>
+    </Compile>
     <Compile Include="src\admin\pageUser\pageUser.aspx.cs">
       <DependentUpon>pageUser.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -374,6 +387,20 @@
     <Compile Include="src\pages\home\home.aspx.designer.cs">
       <DependentUpon>home.aspx</DependentUpon>
     </Compile>
+    <Compile Include="src\pages\News\News.aspx.cs">
+      <DependentUpon>News.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="src\pages\News\News.aspx.designer.cs">
+      <DependentUpon>News.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="src\pages\News\NewsCT.aspx.cs">
+      <DependentUpon>NewsCT.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="src\pages\News\NewsCT.aspx.designer.cs">
+      <DependentUpon>NewsCT.aspx</DependentUpon>
+    </Compile>
     <Compile Include="src\pages\product\product.aspx.cs">
       <DependentUpon>product.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -383,7 +410,6 @@
     </Compile>
     <Compile Include="src\thanhtoan\thanhtoan.aspx.cs">
       <DependentUpon>thanhtoan.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="src\thanhtoan\thanhtoan.aspx.designer.cs">
       <DependentUpon>thanhtoan.aspx</DependentUpon>

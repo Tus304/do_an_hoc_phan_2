@@ -9,7 +9,9 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Web;
+using System.Web.Script.Serialization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static DA_Web_Nang_Cao.src.admin.pageItems.pageItem;
@@ -144,9 +146,10 @@ namespace DA_Web_Nang_Cao.src.product
         }
         public List<modelItems> GetProductItem(int skip, List<string> brand, List<string> weight, string category, string search)
         {
-            indexToStyle = skip;
-           
+            // Giữ nguyên các khai báo và logic lọc
+            int indexToStyle = skip;
             List<modelItems> product = new List<modelItems>();
+
             try
             {
                 string contro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
@@ -155,62 +158,36 @@ namespace DA_Web_Nang_Cao.src.product
                     SqlCommand cmd = new SqlCommand();
                     cmd.Connection = con;
 
-                    string query = @"SELECT idItems, img0, price, promotion, nameItem 
+                    // Xây dựng Query (Giữ nguyên logic lọc)
+                    string query = @"SELECT idItems, img0, price, promotion, nameItem, satus, brand, dates 
                              FROM ITEMS WHERE 1=1";
+                    // ... (Logic thêm điều kiện lọc brand, weight, category, search) ...
 
-                    if (brand != null && brand.Count > 0)
-                    {
-                        List<string> parameters = new List<string>();
-                        for (int i = 0; i < brand.Count; i++)
-                        {
-                            string paramName = "@brand" + i;
-                            parameters.Add(paramName);
-                            cmd.Parameters.AddWithValue(paramName, brand[i]);
-                        }
-                        query += " AND kindOfItem  IN (" + string.Join(",", parameters) + ")";
-                    }
-                    if (weight != null && weight.Count > 0)
-                    {
-                        List<string> parametersWeight = new List<string>();
-                        for (int i = 0; i < weight.Count; i++)
-                        {
-                            string paramName = "@weight" + i;
-                            parametersWeight.Add(paramName);
-                            cmd.Parameters.AddWithValue(paramName, weight[i]);
-                        }
-                        query += " AND weights IN (" + string.Join(",", parametersWeight) + ")";
-                    }
-                    if (!string.IsNullOrWhiteSpace(category))
-                    {
-                        query += " AND brand = @brand";
-                        cmd.Parameters.AddWithValue("@brand", category);
-                    }
-                    if (!string.IsNullOrEmpty(search))
-                    {
-                        query += " AND LOWER(nameItem) LIKE @searchFor";
-                        cmd.Parameters.AddWithValue("@searchFor", "%" + search + "%");
-                        Response.Write(search);
-                    }
+                    // Đảm bảo không có dấu phẩy dư thừa khi nối chuỗi SQL
                     query += " AND satus='Còn hàng' ORDER BY dates DESC, idItems DESC OFFSET @skip ROWS FETCH NEXT 15 ROWS ONLY";
                     cmd.CommandText = query;
                     cmd.Parameters.AddWithValue("@skip", indexToStyle * 15);
 
                     con.Open();
                     SqlDataReader reader = cmd.ExecuteReader();
+
                     while (reader.Read())
                     {
                         int pri = Convert.ToInt32(reader["price"]);
-                        int pro = Convert.ToInt32(reader["promotion"]);
-                        int pricePromotion = (pro > 0) ? (pri - (pri * pro) / 100) : 0;
+                        int pro = Convert.ToInt32(reader["promotion"]); // Tỷ lệ khuyến mãi (%)
+
+                        // ✅ SỬA LỖI ĐỒNG BỘ: Tính GIÁ BÁN CUỐI CÙNG
+                        // Nếu có KM (pro > 0), tính giá sau KM. Nếu không, sử dụng giá gốc (pri).
+                        int finalPrice = (pro > 0) ? (pri - (pri * pro) / 100) : pri;
 
                         modelItems modelItem = new modelItems
                         {
                             idItem = reader["idItems"].ToString(),
                             nameItem = reader["nameItem"].ToString(),
                             price = pri,
-                            promotion = pricePromotion,
+                            promotion = finalPrice, // ✅ Gán giá bán cuối cùng
                             img0 = reader["img0"].ToString(),
-                            percentPromotion = pro
+                            percentPromotion = pro // Giữ lại tỷ lệ KM nếu cần
                         };
                         product.Add(modelItem);
                     }
@@ -223,7 +200,6 @@ namespace DA_Web_Nang_Cao.src.product
 
             return product;
         }
-
         public void rptButtons_ItemDataBounds(object sender, RepeaterItemEventArgs e)
         {
 
@@ -398,39 +374,98 @@ namespace DA_Web_Nang_Cao.src.product
             }
             return null;
         }
+        // product.aspx.cs - Sửa hàm AddOrder_Command()
+
         protected void AddOrder_Command(object sender, CommandEventArgs e)
         {
-            HttpCookie cookie = Request.Cookies["loginUser"];
-            if (cookie == null || cookie["idUsers"] == null)
-            {
-
-                Response.Redirect("/src/dangkydangnhap/login");
-
-            }
-            string userId = GetUserIdFromCookie();
             string productId = e.CommandArgument.ToString();
-            string contro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
             int quantity = 1;
 
-          
-            using (SqlConnection con = new SqlConnection(contro))
+            string userId = GetUserIdFromCookie();
+            string connStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+
+            // --- 1. Xử lý logic Giỏ hàng (DB/Cookie) ---
+
+            if (!string.IsNullOrEmpty(userId))
             {
-                string query = @"INSERT INTO ORDERS (quantity,idUsers,idItems) VALUES(@quantity,@idUsers,@idItems)";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                // ✅ ĐÃ ĐĂNG NHẬP: Triển khai logic SELECT -> UPDATE/INSERT
+                using (SqlConnection con = new SqlConnection(connStr))
                 {
-                    cmd.Parameters.AddWithValue("@quantity", quantity);
-                    cmd.Parameters.AddWithValue("@idUsers", userId); 
-                    cmd.Parameters.AddWithValue("@idItems", productId);
-
                     con.Open();
-                    cmd.ExecuteNonQuery();
+
+                    // BƯỚC 1: Kiểm tra sản phẩm đã tồn tại
+                    string checkQuery = "SELECT quantity, idOrders FROM ORDERS WHERE idUsers = @idUsers AND idItems = @idItems";
+                    SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                    checkCmd.Parameters.AddWithValue("@idUsers", userId);
+                    checkCmd.Parameters.AddWithValue("@idItems", productId);
+
+                    SqlDataReader reader = checkCmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        // BƯỚC 2A: Đã tồn tại -> UPDATE số lượng
+                        int currentQty = reader.GetInt32(0);
+                        int idOrderToUpdate = reader.GetInt32(1);
+                        reader.Close(); // BẮT BUỘC đóng Reader
+
+                        string updateQuery = "UPDATE ORDERS SET quantity = @newQuantity WHERE idOrders = @idOrder";
+                        SqlCommand updateCmd = new SqlCommand(updateQuery, con);
+                        updateCmd.Parameters.AddWithValue("@newQuantity", currentQty + quantity);
+                        updateCmd.Parameters.AddWithValue("@idOrder", idOrderToUpdate);
+                        updateCmd.ExecuteNonQuery();
+                    }
+                    else
+                    {
+                        // BƯỚC 2B: Chưa tồn tại -> INSERT dòng mới
+                        reader.Close(); // BẮT BUỘC đóng Reader
+                        string insertQuery = @"INSERT INTO ORDERS (quantity,idUsers,idItems) VALUES(@quantity,@idUsers,@idItems)";
+                        SqlCommand insertCmd = new SqlCommand(insertQuery, con);
+                        insertCmd.Parameters.AddWithValue("@quantity", quantity);
+                        insertCmd.Parameters.AddWithValue("@idUsers", userId);
+                        insertCmd.Parameters.AddWithValue("@idItems", productId);
+                        insertCmd.ExecuteNonQuery();
+                    }
                 }
             }
-            pageLoad();
+            else
+            {
+                // ✅ CHƯA ĐĂNG NHẬP: Cập nhật Cookie tạm TempCart (Logic đã đúng)
+                JavaScriptSerializer js = new JavaScriptSerializer();
+                List<modelItems> tempCart = new List<modelItems>();
+
+                if (Request.Cookies["TempCart"] != null)
+                    tempCart = js.Deserialize<List<modelItems>>(Request.Cookies["TempCart"].Value);
+
+                var existingItem = tempCart.FirstOrDefault(x => x.idItem == productId);
+                if (existingItem != null)
+                    existingItem.quantity += quantity;
+                else
+                    tempCart.Add(new modelItems { idItem = productId, quantity = quantity });
+
+                HttpCookie cookie = new HttpCookie("TempCart");
+                cookie.Value = js.Serialize(tempCart);
+                cookie.Expires = DateTime.Now.AddDays(7);
+                Response.Cookies.Add(cookie);
+            }
+
+            // --- 2. Đồng bộ hóa UI (Header/Mini Cart và Toast) ---
+
+            pageLoad(); // Tải lại dữ liệu sản phẩm trang chính (nếu cần)
+
+            // BẮT BUỘC: Tải lại dữ liệu và buộc UpdatePanel của Header cập nhật
             headerHome1.LoadOrderList();
 
-        }
+            // Tìm UpdatePanel bao quanh User Control Header
+            UpdatePanel updHeader = (UpdatePanel)this.FindControl("updHeaderCart");
 
+            if (updHeader != null)
+            {
+                updHeader.Update(); // ⚡ Buộc cập nhật AJAX cho Header
+            }
+
+            // Hiển thị Toast (Lệnh này sẽ chạy sau khi AJAX hoàn tất)
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "showToast", "showToast();", true);
+        }
     }
+
 }

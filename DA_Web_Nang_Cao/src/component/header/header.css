@@ -53,7 +53,7 @@ body {
 }
 
 .headerMain {
-    background-color: #fff;
+    background-color: #e9dcdc;
     padding: 1em 4em;
     display: grid;
     grid-template-columns: 0.7fr 3fr 1fr;
@@ -303,7 +303,7 @@ body {
     right: 0;
     width: 11%;
     height: 100%;
-    background-color: transparent;
+    background-color: #d26d6d00;
     cursor: pointer;
     border: none;
 }

@@ -24,6 +24,15 @@ namespace DA_Web_Nang_Cao.src.ChiTietSanPham
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
+        /// ScriptManager1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.ScriptManager ScriptManager1;
+
+        /// <summary>
         /// headerHome2 control.
         /// </summary>
         /// <remarks>
@@ -150,76 +159,58 @@ namespace DA_Web_Nang_Cao.src.ChiTietSanPham
         protected global::System.Web.UI.WebControls.Literal litMoTa;
 
         /// <summary>
-        /// litChiTiet control.
+        /// updComments control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litChiTiet;
+        protected global::System.Web.UI.UpdatePanel updComments;
 
         /// <summary>
-        /// lblBrand control.
+        /// pnlCommentForm control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblBrand;
+        protected global::System.Web.UI.WebControls.Panel pnlCommentForm;
 
         /// <summary>
-        /// lblXuatXu control.
+        /// lblLoginPrompt control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblXuatXu;
+        protected global::System.Web.UI.WebControls.Label lblLoginPrompt;
 
         /// <summary>
-        /// lblNoiSX control.
+        /// txtCommentContent control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNoiSX;
+        protected global::System.Web.UI.WebControls.TextBox txtCommentContent;
 
         /// <summary>
-        /// lblSKU control.
+        /// btnSubmitComment control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSKU;
+        protected global::System.Web.UI.WebControls.Button btnSubmitComment;
 
         /// <summary>
-        /// lblHSD control.
+        /// rptComments control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHSD;
-
-        /// <summary>
-        /// lblHDSD control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHDSD;
-
-        /// <summary>
-        /// lblHDBQ control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHDBQ;
+        protected global::System.Web.UI.WebControls.Repeater rptComments;
 
         /// <summary>
         /// rptRelated control.

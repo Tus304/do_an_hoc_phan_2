@@ -17,11 +17,18 @@
 <body>
 
     <form id="form1" runat="server">
+         <asp:ScriptManager ID="ScriptManager2" runat="server" />
+        <asp:UpdatePanel ID="updHeaderCart" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
         <uc:Header ID="headerHome" runat="server" />
+        </ContentTemplate>
+</asp:UpdatePanel>
         <div style="margin:30px 0;">
 
        
         <div class="cart-container">
+            <asp:UpdatePanel ID="updCartContent" runat="server" UpdateMode="Conditional">
+            <ContentTemplate>
             <div >
                    <asp:Repeater runat="server" ID="rptListOder"  OnItemCommand="OnclickConFirm">
 
@@ -63,10 +70,16 @@
                     <asp:Label  CssClass="amount" ID="lblTongTient" runat="server"></asp:Label>
                 </div>
                 <div class="cart-buttons">
-                    <asp:Button ID="btnXemThem" runat="server" Text="XEM THÊM SẢN PHẨM" CssClass="btn-green"  />
-                    <asp:Button ID="btnThanhToan" runat="server" Text="THANH TOÁN" CssClass="btn-orange" />
+                    <asp:Button ID="btnXemThem" runat="server" Text="XEM THÊM SẢN PHẨM" CssClass="btn-green" OnClick="btnXemThem_Click"   />
+                    <asp:Button ID="btnThanhToan" runat="server" Text="THANH TOÁN" CssClass="btn-orange" OnClick="btnThanhToan_Click" />
                 </div>
             </div>
+                </ContentTemplate>
+            <Triggers>
+                <%-- Thêm trigger để khi nút Xác nhận/Xóa được click, UpdatePanel này chạy AJAX --%>
+                <asp:AsyncPostBackTrigger ControlID="rptListOder" EventName="ItemCommand" />
+            </Triggers>
+        </asp:UpdatePanel>
         </div>
              </div>
         <ux:FooterHome ID="footerHome" runat="server" />

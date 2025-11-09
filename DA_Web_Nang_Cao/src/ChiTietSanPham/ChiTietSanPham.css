@@ -1,4 +1,21 @@
-﻿/* Layout chính */
+﻿/* Thiết lập chung cho khối bình luận */
+.comments {
+    max-width: 900px;
+    margin: 30px auto; /* Căn giữa và tạo khoảng cách */
+    padding: 20px 0;
+    border-top: 1px solid #ccc;
+}
+
+    .comments h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #2d2a6e; /* Màu thương hiệu/chủ đạo */
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #2d2a6e;
+        display: inline-block; /* Chỉ kẻ viền dưới cho chữ */
+    }
+/* Layout chính */
 .product-container {
     display: flex;
     flex-wrap: wrap;

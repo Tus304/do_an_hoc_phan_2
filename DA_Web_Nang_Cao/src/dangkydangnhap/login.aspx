@@ -74,7 +74,7 @@
                      <img src="https://cdn.tgdd.vn/2020/03/GameApp/Facebook-200x200.jpg" alt="facebook Icon" style="height:16px; vertical-align:middle;" /> Đăng nhập với facebook
                 </button>
                <button type="button" class="google" onclick="location.href='ExternalLogin.aspx?provider=Google'">
-            <img src="https://img.idesign.vn/2023/02/idesign_logogg_1.jpg" alt="Google Icon" style="height:16px; vertical-align:middle;" /> Đăng nhập với Google
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1024px-Google_%22G%22_logo.svg.png" alt="Google Icon" style="height:16px; vertical-align:middle;" /> Đăng nhập với Google
         </button>
         <button type="button" class="zalo">
      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/2048px-Icon_of_Zalo.svg.png" alt="zalo Icon" style="height:16px; vertical-align:middle;" /> Đăng nhập với zalo

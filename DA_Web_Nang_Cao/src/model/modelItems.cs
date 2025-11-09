@@ -16,7 +16,7 @@ namespace DA_Web_Nang_Cao.src.model
             public int price { get; set; }
             public int promotion { get; set; }
             public string satus { get; set; }
-            public string origin { get; set; }
+            public string brand{ get; set; }
             public string weights { get; set; }
             public int totalQuantity { get; set; }
             public int quantitySold { get; set; }

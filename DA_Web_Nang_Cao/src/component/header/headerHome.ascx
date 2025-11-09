@@ -37,7 +37,7 @@
                    </svg>
                  
                 </li>
-                <li><asp:Label runat="server" ID="lbl_serviceLink">DỊCH VỤ</asp:Label>
+                <li><asp:HyperLink CssClass="hyperLinkHeader" runat="server" ID="lbl_serviceLink" NavigateUrl="/src/pages/News/News">DỊCH VỤ</asp:HyperLink>
                     <svg class="iconDown" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2d2a6e" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M8 1v12.293l3.646-3.647.708.708L8 15l-4.354-4.354.708-.708L8 13.293V1z" />
                     </svg>
@@ -47,14 +47,13 @@
                     </div>
 
                 </li>
-                <li><asp:Label runat="server" ID="lbl_newsLink">TIN TỨC</asp:Label>
+                <li><asp:HyperLink CssClass="hyperLinkHeader"  runat="server" ID="lbl_newsLink" NavigateUrl="/src/pages/News/News">TIN TỨC</asp:HyperLink>
                     
                     <svg class="iconDown" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2d2a6e" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M8 1v12.293l3.646-3.647.708.708L8 15l-4.354-4.354.708-.708L8 13.293V1z" />
                     </svg>
                     <div class="categoryProduct">
-                        <p class="ctProduct">Kiến Thức</p>
-                        <p class="ctProduct">Sống Khỏe</p>
+                       
                     </div>
                 </li>
                 <li><asp:Label runat="server" ID="lbl_LibraryLink">THƯ VIỆN</asp:Label>
@@ -85,9 +84,15 @@
 
                 </div>
                 <div class="payOrder" style="width: 190px; padding: 0; cursor: pointer">
-                      <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/dangky.aspx'">Đăng ký</p>
-                      <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/login.aspx'">Đăng nhập</p>        
-                    
+                      <asp:Panel runat="server" ID="pnlNotLogin">
+        <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/dangky.aspx'">Đăng ký</p>
+        <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/login.aspx'">Đăng nhập</p>
+    </asp:Panel>
+
+    <asp:Panel runat="server" ID="pnlLoggedIn" Visible="false">
+        <p class="ctProduct" style="color: green;">Xin chào!</p>
+        <asp:Button runat="server" ID="btnLogout" CssClass="ctProduct" Text="Đăng xuất" OnClick="btnLogout_Click" />
+    </asp:Panel>
                 </div>
             </div>
             <div class="informOrder">

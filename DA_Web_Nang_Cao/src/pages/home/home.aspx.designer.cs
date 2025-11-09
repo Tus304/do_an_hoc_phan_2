@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace DA_Web_Nang_Cao.src.home
+namespace do_an_2.src.home
 {
 
 
@@ -15,22 +15,40 @@ namespace DA_Web_Nang_Cao.src.home
     {
 
         /// <summary>
-        /// form1 control.
+        /// form2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+        protected global::System.Web.UI.HtmlControls.HtmlForm form2;
 
         /// <summary>
-        /// headerHome control.
+        /// ScriptManager2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DA_Web_Nang_Cao.src.component.header.headerHome headerHome;
+        protected global::System.Web.UI.ScriptManager ScriptManager2;
+
+        /// <summary>
+        /// updHeaderCart control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updHeaderCart;
+
+        /// <summary>
+        /// header1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DA_Web_Nang_Cao.src.component.header.headerHome header1;
 
         /// <summary>
         /// rptProducts control.
@@ -60,21 +78,12 @@ namespace DA_Web_Nang_Cao.src.home
         protected global::System.Web.UI.WebControls.Repeater rptSpecialProductPromotion;
 
         /// <summary>
-        /// rptFoodGuide control.
+        /// footerHome1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptFoodGuide;
-
-        /// <summary>
-        /// footerHome control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::DA_Web_Nang_Cao.src.component.footer.footer footerHome;
+        protected global::DA_Web_Nang_Cao.src.component.footer.footer footerHome1;
     }
 }

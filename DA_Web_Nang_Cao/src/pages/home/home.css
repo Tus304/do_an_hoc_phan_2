@@ -140,7 +140,7 @@ body {
 }
 /*----------------/*/
 .titleSP {
-    color: #2d2a6e;
+    color: #883f00;
     text-align: end;
 }
 
@@ -167,7 +167,7 @@ body {
 .timeSell {
     border-radius: 10px;
     padding: 10px;
-    background-color: #96ae00;
+    background-color: #883f00;
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -185,7 +185,7 @@ body {
 }
 
 .titleSpecialItems {
-    color: #2d2a6e;
+    color: #883f00;
     font-size: 32px;
 }
 
@@ -255,11 +255,7 @@ body {
         background-color: orange;
     }
 
-.foodSelectionHuide {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 20px;
-}
+
 
 .learnMore {
     cursor: pointer;

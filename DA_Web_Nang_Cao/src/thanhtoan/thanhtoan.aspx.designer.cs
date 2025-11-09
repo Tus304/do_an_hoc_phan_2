@@ -42,6 +42,15 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         protected global::System.Web.UI.WebControls.TextBox txtTenNguoiMua;
 
         /// <summary>
+        /// reqTenNguoiMua control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator reqTenNguoiMua;
+
+        /// <summary>
         /// txtEmail control.
         /// </summary>
         /// <remarks>
@@ -49,6 +58,24 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
+
+        /// <summary>
+        /// reqEmail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator reqEmail;
+
+        /// <summary>
+        /// regexEmail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator regexEmail;
 
         /// <summary>
         /// txtSDTMua control.
@@ -60,6 +87,24 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         protected global::System.Web.UI.WebControls.TextBox txtSDTMua;
 
         /// <summary>
+        /// reqSDTMua control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator reqSDTMua;
+
+        /// <summary>
+        /// regexSDTMua control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator regexSDTMua;
+
+        /// <summary>
         /// txtTenNguoiNhan control.
         /// </summary>
         /// <remarks>
@@ -69,6 +114,15 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         protected global::System.Web.UI.WebControls.TextBox txtTenNguoiNhan;
 
         /// <summary>
+        /// reqTenNguoiNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator reqTenNguoiNhan;
+
+        /// <summary>
         /// txtSDTNhan control.
         /// </summary>
         /// <remarks>
@@ -76,6 +130,24 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtSDTNhan;
+
+        /// <summary>
+        /// reqSDTNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator reqSDTNhan;
+
+        /// <summary>
+        /// regexSDTNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator regexSDTNhan;
 
         /// <summary>
         /// txtDiaChi control.
@@ -105,13 +177,13 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         protected global::System.Web.UI.WebControls.DropDownList ddlTinh;
 
         /// <summary>
-        /// ddlHuyen control.
+        /// txtTinhKhac control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlHuyen;
+        protected global::System.Web.UI.WebControls.TextBox txtTinhKhac;
 
         /// <summary>
         /// ddlXa control.
@@ -123,13 +195,31 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         protected global::System.Web.UI.WebControls.DropDownList ddlXa;
 
         /// <summary>
-        /// txtGhiChu control.
+        /// txtXaKhac control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGhiChu;
+        protected global::System.Web.UI.WebControls.TextBox txtXaKhac;
+
+        /// <summary>
+        /// rblPaymentMethod control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButtonList rblPaymentMethod;
+
+        /// <summary>
+        /// rfvPaymentMethod control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPaymentMethod;
 
         /// <summary>
         /// rptListoder control.
@@ -148,6 +238,33 @@ namespace DA_Web_Nang_Cao.src.thanhtoan
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label totalMoney;
+
+        /// <summary>
+        /// lblPhiShip control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPhiShip;
+
+        /// <summary>
+        /// lblTongCong control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTongCong;
+
+        /// <summary>
+        /// txtGhiChu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGhiChu;
 
         /// <summary>
         /// btnThanhToan control.

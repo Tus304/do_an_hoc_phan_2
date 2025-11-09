@@ -11,6 +11,7 @@
 </head>
 <body>
     <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
          <ucd:Header ID="headerHome2" runat="server" />
         <div>
 
@@ -44,27 +45,41 @@
             </div>
         </div>
 
-        <div class="tab">
-            <h3>📘 Mô tả sản phẩm</h3>
-            <asp:Literal ID="litMoTa" runat="server" />
-        </div>
-        <div class="tab">
-            <h3>📘 Mô tả chi tiết</h3>
-            <asp:Literal ID="litChiTiet" runat="server" />
-        </div>
+       <%-- ChiTietSanPham.aspx --%>
+<div class="tab">
+                <h3>📘 Mô tả sản phẩm</h3>
+                <asp:Literal ID="litMoTa" runat="server" />
+            </div>
 
-        <div class="thongtin">
-            <h3>📄 Thông tin sản phẩm</h3>
-            <table>
-                <tr><td>Thương hiệu</td><td><asp:Label ID="lblBrand" runat="server" /></td></tr>
-                <tr><td>Xuất xứ</td><td><asp:Label ID="lblXuatXu" runat="server" /></td></tr>
-                <tr><td>Sản xuất tại</td><td><asp:Label ID="lblNoiSX" runat="server" /></td></tr>
-                <tr><td>SKU</td><td><asp:Label ID="lblSKU" runat="server" /></td></tr>
-                <tr><td>Hạn sử dụng</td><td><asp:Label ID="lblHSD" runat="server" /></td></tr>
-                <tr><td>Hướng dẫn sử dụng</td><td><asp:Label ID="lblHDSD" runat="server" /></td></tr>
-                <tr><td>Bảo quản</td><td><asp:Label ID="lblHDBQ" runat="server" /></td></tr>
-            </table>
-        </div>
+            <div class="comments">
+                <h3>💬 Bình luận Sản phẩm</h3>
+
+                <asp:UpdatePanel ID="updComments" runat="server" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="comment-form">
+                            <asp:Panel ID="pnlCommentForm" runat="server" DefaultButton="btnSubmitComment">
+                                <asp:Label ID="lblLoginPrompt" runat="server" Text="Vui lòng đăng nhập để bình luận." ForeColor="Red" Visible="false" />
+                                
+                                <asp:TextBox ID="txtCommentContent" runat="server" TextMode="MultiLine" Rows="3"  
+                                    placeholder="Viết bình luận của bạn tại đây..." CssClass="comment-input" />
+                                
+                                <asp:Button ID="btnSubmitComment" runat="server" Text="Gửi Bình luận"  
+                                    OnClick="btnSubmitComment_Click" CssClass="btn-submit-comment" />
+                            </asp:Panel>
+                        </div>
+
+                        <div class="comment-list-container">
+                            <asp:Repeater ID="rptComments" runat="server" OnItemCommand="rptComments_ItemCommand">
+                                <%-- ... ItemTemplate giữ nguyên ... --%>
+                            </asp:Repeater>
+                        </div>
+                    </ContentTemplate>
+                    <Triggers>
+                        <asp:AsyncPostBackTrigger ControlID="btnSubmitComment" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="rptComments" EventName="ItemCommand" />
+                    </Triggers>
+                </asp:UpdatePanel>
+            </div>
 
         <div class="related">
             <h3>🔗 Sản phẩm liên quan</h3>
